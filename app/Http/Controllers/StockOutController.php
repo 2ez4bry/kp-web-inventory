@@ -50,6 +50,7 @@ class StockOutController extends Controller
             'ingredient_id' => ['required', 'exists:ingredients,id'],
             'quantity' => ['required', 'numeric', 'gt:0'],
             'purpose' => ['required', 'string', 'max:255'],
+            'notes' => ['nullable', 'string'],
         ], [
             'date.required' => 'Tanggal pemakaian wajib diisi.',
             'date.date' => 'Format tanggal tidak valid.',

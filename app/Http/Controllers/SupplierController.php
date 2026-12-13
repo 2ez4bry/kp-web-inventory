@@ -47,7 +47,15 @@ class SupplierController extends Controller
             'phone.required' => 'Nomor kontak / WhatsApp wajib diisi.',
         ]);
 
-        Supplier::create($validated);
+        $supplier = Supplier::create($validated);
+
+        // Jika ditambah dari halaman Stok Bahan, kembali ke sana dan buka lagi modal tambah bahan
+        if ($request->input('redirect_to') === 'ingredients') {
+            return redirect()->route('ingredients.index')
+                ->with('success', 'Supplier baru berhasil ditambahkan.')
+                ->with('reopenTambahBahan', true)
+                ->with('newSupplierId', $supplier->id);
+        }
 
         return redirect()->route('suppliers.index')->with('success', 'Supplier berhasil ditambahkan.');
     }

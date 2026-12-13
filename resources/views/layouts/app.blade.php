@@ -68,9 +68,10 @@
 
 <script>
 // Menampilkan detail transaksi barang masuk atau keluar di dalam modal
-function openDetailModal(nama, tanggal, pihak, jumlah, catatan) {
+function openDetailModal(nama, tanggal, pihak, jumlah, catatan, labelPihak) {
     document.getElementById('detailNamaBahan').innerText = nama;
     document.getElementById('detailTanggalPetugas').innerText = tanggal;
+    document.getElementById('detailPihakLabel').innerText = labelPihak || 'Supplier / Keperluan';
     document.getElementById('detailPihak').innerText = pihak;
     document.getElementById('detailJumlah').innerText = jumlah;
     document.getElementById('detailCatatan').innerText = catatan || 'Tidak ada catatan tambahan.';

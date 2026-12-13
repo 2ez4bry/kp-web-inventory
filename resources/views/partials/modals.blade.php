@@ -15,26 +15,31 @@
                     <input type="date" name="date" class="form-control" value="{{ date('Y-m-d') }}" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Supplier</label>
-                    <select name="supplier_id" class="form-select" style="width: 100%;" required>
-                        <option value="">-- Pilih Supplier --</option>
-                        @foreach ($suppliers ?? [] as $supplier)
-                            <option value="{{ $supplier->id }}">{{ $supplier->name }}</option>
+                    <label class="form-label">Pilih Bahan</label>
+                    <select name="ingredient_id" id="modalSelectBahanMasuk" class="form-select" style="width: 100%;" required>
+                        <option value="">-- Pilih Bahan --</option>
+                        @foreach ($ingredients ?? [] as $ingredient)
+                            @php
+                                $supplierList = [];
+                                foreach ($ingredient->suppliers as $sup) {
+                                    $supplierList[] = ['id' => $sup->id, 'name' => $sup->name];
+                                }
+                            @endphp
+                            <option value="{{ $ingredient->id }}" data-suppliers='@json($supplierList)'>
+                                {{ $ingredient->name }} (Stok: {{ (float) $ingredient->stock }} {{ $ingredient->unit }})
+                            </option>
                         @endforeach
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Pilih Bahan</label>
-                    <select name="ingredient_id" class="form-select" style="width: 100%;" required>
-                        <option value="">-- Pilih Bahan --</option>
-                        @foreach ($ingredients ?? [] as $ingredient)
-                            <option value="{{ $ingredient->id }}">{{ $ingredient->name }} (Stok: {{ (float) $ingredient->stock }} {{ $ingredient->unit }})</option>
-                        @endforeach
+                    <label class="form-label">Supplier</label>
+                    <select name="supplier_id" id="modalSelectSupplierMasuk" class="form-select" style="width: 100%;" disabled required>
+                        <option value="">-- Pilih bahan terlebih dahulu --</option>
                     </select>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Jumlah Diterima</label>
-                    <input type="number" step="0.01" min="0.01" name="quantity" class="form-control" required>
+                    <input type="number" step="any" min="0.01" name="quantity" class="form-control" required>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Catatan (opsional)</label>
@@ -76,7 +81,7 @@
                 </div>
                 <div class="form-group">
                     <label class="form-label">Jumlah Keluar</label>
-                    <input type="number" step="0.01" min="0.01" name="quantity" class="form-control" required>
+                    <input type="number" step="any" min="0.01" name="quantity" class="form-control" required>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Keperluan / Alasan</label>
@@ -85,6 +90,10 @@
                         <option value="Kadaluwarsa">Kadaluwarsa</option>
                         <option value="Lainnya">Lainnya</option>
                     </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Catatan (opsional)</label>
+                    <textarea name="notes" class="form-textarea"></textarea>
                 </div>
             </div>
             <div class="modal-footer">
@@ -114,7 +123,7 @@
                 <div class="detail-value" id="detailTanggalPetugas">-</div>
             </div>
             <div class="detail-group">
-                <div class="detail-label">Supplier / Keperluan</div>
+                <div class="detail-label" id="detailPihakLabel">Supplier / Keperluan</div>
                 <div class="detail-value" id="detailPihak">-</div>
             </div>
             <div class="detail-group">

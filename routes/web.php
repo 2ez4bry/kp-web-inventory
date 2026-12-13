@@ -48,4 +48,5 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::post('/settings/password', [SettingController::class, 'updatePassword'])->name('settings.password');
+    Route::post('/settings/reset-database', [SettingController::class, 'resetDatabase'])->name('settings.reset-database');
 });

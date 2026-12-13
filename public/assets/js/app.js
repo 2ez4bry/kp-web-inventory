@@ -19,7 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const modal = document.getElementById(modalId);
         if (modal) {
             modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
+            document.documentElement.classList.add('modal-open');
+            document.body.classList.add('modal-open');
         }
     };
 
@@ -27,7 +28,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const modal = document.getElementById(modalId);
         if (modal) {
             modal.classList.remove('active');
-            document.body.style.overflow = '';
+            document.documentElement.classList.remove('modal-open');
+            document.body.classList.remove('modal-open');
         }
     };
 
@@ -35,7 +37,8 @@ document.addEventListener('DOMContentLoaded', () => {
         overlay.addEventListener('click', (e) => {
             if (e.target === overlay) {
                 overlay.classList.remove('active');
-                document.body.style.overflow = '';
+                document.documentElement.classList.remove('modal-open');
+                document.body.classList.remove('modal-open');
             }
         });
     });
@@ -44,7 +47,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Escape') {
             document.querySelectorAll('.modal-overlay.active').forEach(modal => {
                 modal.classList.remove('active');
-                document.body.style.overflow = '';
+                document.documentElement.classList.remove('modal-open');
+                document.body.classList.remove('modal-open');
             });
         }
     });
@@ -67,66 +71,153 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3200);
     };
 
-    const searchInputs = document.querySelectorAll('.table-search-input');
-    searchInputs.forEach(input => {
-        const targetTableId = input.getAttribute('data-target-table');
-        const table = document.getElementById(targetTableId);
+    // Menyaring baris tabel berdasarkan pencarian teks, kategori, status, dan rentang tanggal
+    function applyTableFilters(tableId) {
+        const table = document.getElementById(tableId);
         if (!table) return;
 
-        input.addEventListener('input', () => {
-            const query = input.value.toLowerCase().trim();
-            const rows = table.querySelectorAll('tbody tr');
-            let visibleCount = 0;
+        const searchInput = document.querySelector(`.table-search-input[data-target-table="${tableId}"]`);
+        const categorySelect = document.querySelector(`.category-filter-select[data-target-table="${tableId}"]`);
+        const statusSelect = document.querySelector(`.status-filter-select[data-target-table="${tableId}"]`);
+        const dateFromInput = document.querySelector(`.date-from-filter[data-target-table="${tableId}"]`);
+        const dateToInput = document.querySelector(`.date-to-filter[data-target-table="${tableId}"]`);
 
-            rows.forEach(row => {
-                const text = row.textContent.toLowerCase();
-                if (text.includes(query)) {
-                    row.style.display = '';
-                    visibleCount++;
-                } else {
-                    row.style.display = 'none';
-                }
-            });
+        const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+        const cat = categorySelect ? categorySelect.value.toLowerCase().trim() : '';
+        const status = statusSelect ? statusSelect.value.toLowerCase().trim() : '';
+        const dateFrom = dateFromInput ? dateFromInput.value.trim() : '';
+        const dateTo = dateToInput ? dateToInput.value.trim() : '';
 
-            const counterId = input.getAttribute('data-counter-id');
-            if (counterId) {
-                const counter = document.getElementById(counterId);
-                if (counter) {
-                    counter.innerText = `Menampilkan ${visibleCount} hasil`;
-                }
+        const rows = table.querySelectorAll('tbody tr');
+        let visibleCount = 0;
+
+        rows.forEach(row => {
+            const text = row.textContent.toLowerCase();
+            const searchTarget = row.hasAttribute('data-search')
+                ? (row.getAttribute('data-search') || '').toLowerCase()
+                : text;
+            const rowCategory = (row.getAttribute('data-category') || '').toLowerCase();
+            const rowStatus = (row.getAttribute('data-status') || '').toLowerCase();
+            const rowDate = (row.getAttribute('data-date') || '').trim();
+
+            const matchQuery = query === '' || searchTarget.includes(query);
+            const matchCategory = cat === '' || cat === 'semua kategori' || rowCategory === cat || text.includes(cat);
+            const matchStatus = status === '' || rowStatus === status;
+            const matchDateFrom = dateFrom === '' || (rowDate !== '' && rowDate >= dateFrom);
+            const matchDateTo = dateTo === '' || (rowDate !== '' && rowDate <= dateTo);
+
+            if (matchQuery && matchCategory && matchStatus && matchDateFrom && matchDateTo) {
+                row.style.display = '';
+                visibleCount++;
+            } else {
+                row.style.display = 'none';
             }
         });
+
+        const counterId = searchInput ? searchInput.getAttribute('data-counter-id') : null;
+        if (counterId) {
+            const counter = document.getElementById(counterId);
+            if (counter) {
+                counter.innerText = `Menampilkan ${visibleCount} hasil`;
+            }
+        }
+    }
+
+    document.querySelectorAll('.table-search-input').forEach(input => {
+        const targetTableId = input.getAttribute('data-target-table');
+        input.addEventListener('input', () => applyTableFilters(targetTableId));
     });
 
-    const categorySelects = document.querySelectorAll('.category-filter-select');
-    categorySelects.forEach(select => {
+    document.querySelectorAll('.category-filter-select').forEach(select => {
         const targetTableId = select.getAttribute('data-target-table');
-        const table = document.getElementById(targetTableId);
-        if (!table) return;
+        select.addEventListener('change', () => applyTableFilters(targetTableId));
+    });
 
-        select.addEventListener('change', () => {
-            const cat = select.value.toLowerCase().trim();
-            const rows = table.querySelectorAll('tbody tr');
+    document.querySelectorAll('.status-filter-select').forEach(select => {
+        const targetTableId = select.getAttribute('data-target-table');
+        select.addEventListener('change', () => applyTableFilters(targetTableId));
+    });
 
-            rows.forEach(row => {
-                const rowCategory = (row.getAttribute('data-category') || '').toLowerCase();
-                if (cat === '' || cat === 'semua kategori' || rowCategory.includes(cat) || row.textContent.toLowerCase().includes(cat)) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
-            });
-        });
+    document.querySelectorAll('.date-from-filter, .date-to-filter').forEach(input => {
+        const targetTableId = input.getAttribute('data-target-table');
+        input.addEventListener('change', () => applyTableFilters(targetTableId));
     });
 
     const inputJumlahMasuk = document.getElementById('inputJumlahMasuk');
     const selectBahanMasuk = document.getElementById('selectBahanMasuk');
     const stockPreviewMasuk = document.getElementById('stockPreviewMasuk');
 
+    function setupIngredientSupplierFilter(ingredientSelectId, supplierSelectId) {
+        const ingredientSelect = document.getElementById(ingredientSelectId);
+        const supplierSelect = document.getElementById(supplierSelectId);
+        if (!ingredientSelect || !supplierSelect) return;
+
+        function refreshSuppliers() {
+            const selectedOpt = ingredientSelect.options[ingredientSelect.selectedIndex];
+            supplierSelect.innerHTML = '';
+
+            if (!selectedOpt || !ingredientSelect.value) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = '-- Pilih bahan terlebih dahulu --';
+                supplierSelect.appendChild(opt);
+                supplierSelect.disabled = true;
+                return;
+            }
+
+            let suppliers = [];
+            try {
+                suppliers = JSON.parse(selectedOpt.getAttribute('data-suppliers') || '[]');
+            } catch (e) {
+                suppliers = [];
+            }
+
+            if (suppliers.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = '';
+                opt.textContent = '-- Bahan ini belum memiliki supplier --';
+                supplierSelect.appendChild(opt);
+                supplierSelect.disabled = true;
+                return;
+            }
+
+            const defaultOpt = document.createElement('option');
+            defaultOpt.value = '';
+            defaultOpt.textContent = '-- Pilih Supplier --';
+            supplierSelect.appendChild(defaultOpt);
+
+            suppliers.forEach(sup => {
+                const opt = document.createElement('option');
+                opt.value = sup.id;
+                opt.textContent = sup.name;
+                supplierSelect.appendChild(opt);
+            });
+
+            supplierSelect.disabled = false;
+            if (suppliers.length === 1) {
+                supplierSelect.value = String(suppliers[0].id);
+            }
+        }
+
+        ingredientSelect.addEventListener('change', refreshSuppliers);
+        refreshSuppliers();
+    }
+
+    setupIngredientSupplierFilter('selectBahanMasuk', 'selectSupplierMasuk');
+    setupIngredientSupplierFilter('modalSelectBahanMasuk', 'modalSelectSupplierMasuk');
+
     function updatePenerimaanPreview() {
         if (!selectBahanMasuk || !inputJumlahMasuk || !stockPreviewMasuk) return;
         const selectedOpt = selectBahanMasuk.options[selectBahanMasuk.selectedIndex];
-        if (!selectedOpt) return;
+        if (!selectedOpt || !selectBahanMasuk.value) {
+            stockPreviewMasuk.innerHTML = `
+                <span class="stock-preview-label">Stok setelah disimpan</span>
+                <span class="stock-preview-calc">-</span>
+            `;
+            const unitInput = document.getElementById('inputSatuanMasuk');
+            if (unitInput) unitInput.value = '';
+            return;
+        }
 
         const currentStock = parseFloat(selectedOpt.getAttribute('data-stock') || '0');
         const unit = selectedOpt.getAttribute('data-unit') || 'kotak';

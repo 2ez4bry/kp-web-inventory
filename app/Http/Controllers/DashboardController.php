@@ -12,7 +12,7 @@ class DashboardController extends Controller
     // Menampilkan halaman dashboard dengan data asli dari database
     public function index()
     {
-        $ingredients = Ingredient::orderBy('name')->get();
+        $ingredients = Ingredient::with('suppliers')->orderBy('name')->get();
         $suppliers = Supplier::orderBy('name')->get();
 
         $totalIngredients = $ingredients->count();

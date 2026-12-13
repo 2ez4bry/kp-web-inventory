@@ -5,7 +5,6 @@
     <div>
         <h1 class="page-title">Barang Masuk</h1>
         <div class="page-date-row">
-            <i class="bi bi-calendar"></i>
             <span>{{ $tanggalHariIni }}</span>
         </div>
     </div>
@@ -48,6 +47,17 @@
             </select>
         </div>
 
+        <div class="filter-bar" style="margin-top: -6px;">
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 140px;">
+                <span class="td-muted" style="font-size: 12.5px; white-space: nowrap;">Dari</span>
+                <input type="date" class="form-control date-from-filter" data-target-table="tableRiwayatMasuk">
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 140px;">
+                <span class="td-muted" style="font-size: 12.5px; white-space: nowrap;">Sampai</span>
+                <input type="date" class="form-control date-to-filter" data-target-table="tableRiwayatMasuk">
+            </div>
+        </div>
+
         <div class="table-responsive">
             <table class="table-custom" id="tableRiwayatMasuk">
                 <thead>
@@ -68,7 +78,7 @@
                             $formattedDate = date('d M Y', strtotime($row->date));
                             $qtyText = '+' . (float) $row->quantity . ' ' . $ingredientUnit;
                         @endphp
-                        <tr>
+                        <tr data-category="{{ $supplierName }}" data-date="{{ $row->date }}" data-search="{{ strtolower($ingredientName . ' ' . $supplierName) }}">
                             <td>
                                 <div class="td-bold" style="font-size: 13px;">{{ $formattedDate }}</div>
                             </td>
@@ -80,7 +90,7 @@
                                     <button
                                         type="button"
                                         class="btn btn-pill-brown"
-                                        onclick="openDetailModal(@json($ingredientName), @json($formattedDate), @json($supplierName), @json($qtyText), @json($row->notes ?? '-'))"
+                                        onclick="openDetailModal({{ Js::from($ingredientName) }}, {{ Js::from($formattedDate) }}, {{ Js::from($supplierName) }}, {{ Js::from($qtyText) }}, {{ Js::from($row->notes ?? '-') }}, 'Supplier')"
                                     >
                                         Detail
                                     </button>
@@ -93,7 +103,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr>
+                        <tr data-category="{{ $supplierName }}" data-date="{{ $row->date }}" data-search="{{ strtolower($ingredientName . ' ' . $supplierName) }}">
                             <td colspan="5" style="text-align: center; color: #8C827A; padding: 24px;">
                                 Belum ada transaksi barang masuk.
                             </td>
@@ -121,25 +131,21 @@
             </div>
 
             <div class="form-group">
-                <label class="form-label">Supplier</label>
-                <select name="supplier_id" class="form-select" style="width: 100%;" required>
-                    <option value="">-- Pilih Supplier --</option>
-                    @foreach ($suppliers as $supplier)
-                        <option value="{{ $supplier->id }}" {{ old('supplier_id') == $supplier->id ? 'selected' : '' }}>
-                            {{ $supplier->name }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="form-group">
                 <label class="form-label">Bahan</label>
                 <select name="ingredient_id" class="form-select" id="selectBahanMasuk" style="width: 100%;" required>
+                    <option value="">-- Pilih Bahan --</option>
                     @foreach ($ingredients as $ingredient)
+                        @php
+                            $supplierList = [];
+                            foreach ($ingredient->suppliers as $sup) {
+                                $supplierList[] = ['id' => $sup->id, 'name' => $sup->name];
+                            }
+                        @endphp
                         <option
                             value="{{ $ingredient->id }}"
                             data-stock="{{ (float) $ingredient->stock }}"
                             data-unit="{{ $ingredient->unit }}"
+                            data-suppliers='@json($supplierList)'
                             {{ old('ingredient_id') == $ingredient->id ? 'selected' : '' }}
                         >
                             {{ $ingredient->name }} (Stok: {{ (float) $ingredient->stock }} {{ $ingredient->unit }})
@@ -148,10 +154,17 @@
                 </select>
             </div>
 
+            <div class="form-group">
+                <label class="form-label">Supplier</label>
+                <select name="supplier_id" class="form-select" id="selectSupplierMasuk" style="width: 100%;" disabled required>
+                    <option value="">-- Pilih bahan terlebih dahulu --</option>
+                </select>
+            </div>
+
             <div class="grid-form-2-1">
                 <div class="form-group">
                     <label class="form-label">Jumlah diterima</label>
-                    <input type="number" step="0.01" min="0.01" name="quantity" class="form-control" id="inputJumlahMasuk" value="{{ old('quantity', 1) }}" required>
+                    <input type="number" step="any" min="0.01" name="quantity" class="form-control" id="inputJumlahMasuk" value="{{ old('quantity', 1) }}" required>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Satuan</label>
@@ -166,7 +179,7 @@
 
             <div class="form-group" style="margin-top: 16px;">
                 <label class="form-label">Catatan (opsional)</label>
-                <textarea name="notes" class="form-textarea" placeholder="Contoh: Pengiriman rutin mingguan">{{ old('notes') }}</textarea>
+                <textarea name="notes" class="form-textarea">{{ old('notes') }}</textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px; height: 42px;">

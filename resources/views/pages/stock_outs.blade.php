@@ -5,7 +5,6 @@
     <div>
         <h1 class="page-title">Barang Keluar</h1>
         <div class="page-date-row">
-            <i class="bi bi-calendar"></i>
             <span>{{ $tanggalHariIni }}</span>
         </div>
     </div>
@@ -48,6 +47,17 @@
             </select>
         </div>
 
+        <div class="filter-bar" style="margin-top: -6px;">
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 140px;">
+                <span class="td-muted" style="font-size: 12.5px; white-space: nowrap;">Dari</span>
+                <input type="date" class="form-control date-from-filter" data-target-table="tableRiwayatKeluar">
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 140px;">
+                <span class="td-muted" style="font-size: 12.5px; white-space: nowrap;">Sampai</span>
+                <input type="date" class="form-control date-to-filter" data-target-table="tableRiwayatKeluar">
+            </div>
+        </div>
+
         <div class="table-responsive">
             <table class="table-custom" id="tableRiwayatKeluar">
                 <thead>
@@ -67,7 +77,7 @@
                             $formattedDate = date('d M Y', strtotime($row->date));
                             $qtyText = '-' . (float) $row->quantity . ' ' . $ingredientUnit;
                         @endphp
-                        <tr data-category="{{ $row->purpose }}">
+                        <tr data-category="{{ $row->purpose }}" data-date="{{ $row->date }}" data-search="{{ strtolower($ingredientName . ' ' . $row->purpose) }}">
                             <td>
                                 <div class="td-bold" style="font-size: 13px;">{{ $formattedDate }}</div>
                             </td>
@@ -79,7 +89,7 @@
                                     <button
                                         type="button"
                                         class="btn btn-pill-brown"
-                                        onclick="openDetailModal(@json($ingredientName), @json($formattedDate), @json('Keperluan: ' . $row->purpose), @json($qtyText), '-')"
+                                        onclick="openDetailModal({{ Js::from($ingredientName) }}, {{ Js::from($formattedDate) }}, {{ Js::from($row->purpose) }}, {{ Js::from($qtyText) }}, {{ Js::from($row->notes ?? '-') }}, 'Keperluan / Alasan')"
                                     >
                                         Detail
                                     </button>
@@ -138,7 +148,7 @@
             <div class="grid-form-2-1">
                 <div class="form-group">
                     <label class="form-label">Jumlah keluar</label>
-                    <input type="number" step="0.01" min="0.01" name="quantity" class="form-control" id="inputJumlahKeluar" value="{{ old('quantity', 1) }}" required>
+                    <input type="number" step="any" min="0.01" name="quantity" class="form-control" id="inputJumlahKeluar" value="{{ old('quantity', 1) }}" required>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Satuan</label>
@@ -158,6 +168,11 @@
                     <option value="Kadaluwarsa" {{ old('purpose') === 'Kadaluwarsa' ? 'selected' : '' }}>Kadaluwarsa</option>
                     <option value="Lainnya" {{ old('purpose') === 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
                 </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Catatan (opsional)</label>
+                <textarea name="notes" class="form-textarea">{{ old('notes') }}</textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px; height: 42px;">

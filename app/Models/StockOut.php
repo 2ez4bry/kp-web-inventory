@@ -12,6 +12,7 @@ class StockOut extends Model
         'quantity',
         'date',
         'purpose',
+        'notes',
     ];
 
     // Relasi ke bahan baku yang keluar

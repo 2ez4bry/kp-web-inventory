@@ -18,6 +18,17 @@ class IngredientController extends Controller
         $availableCount = $ingredients->where('stock', '>', 0)->count();
         $emptyCount = $ingredients->where('stock', '<=', 0)->count();
 
+        // Gabungkan kategori dan satuan bawaan dengan yang sudah pernah disimpan di database
+        $defaultCategories = ['Kopi', 'Dairy', 'Sirup', 'Bubuk', 'Pemanis', 'Teh', 'Topping'];
+        $dbCategories = $ingredients->pluck('category')->toArray();
+        $categories = array_values(array_unique(array_merge($defaultCategories, $dbCategories)));
+        sort($categories);
+
+        $defaultUnits = ['kg', 'kotak', 'botol', 'kaleng', 'pack', 'pcs'];
+        $dbUnits = $ingredients->pluck('unit')->toArray();
+        $units = array_values(array_unique(array_merge($defaultUnits, $dbUnits)));
+        sort($units);
+
         // Format tanggal hari ini dalam bahasa Indonesia
         $hariIndo = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
         $bulanIndo = [
@@ -30,6 +41,8 @@ class IngredientController extends Controller
             'pageTitle' => 'Stok Bahan',
             'ingredients' => $ingredients,
             'suppliers' => $suppliers,
+            'categories' => $categories,
+            'units' => $units,
             'totalIngredients' => $totalIngredients,
             'availableCount' => $availableCount,
             'emptyCount' => $emptyCount,
@@ -43,7 +56,9 @@ class IngredientController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:100'],
+            'custom_category' => ['required_if:category,__custom__', 'nullable', 'string', 'max:100'],
             'unit' => ['required', 'string', 'max:50'],
+            'custom_unit' => ['required_if:unit,__custom__', 'nullable', 'string', 'max:50'],
             'stock' => ['required', 'numeric', 'min:0'],
             'minimum_stock' => ['required', 'numeric', 'min:0'],
             'supplier_ids' => ['nullable', 'array'],
@@ -51,7 +66,9 @@ class IngredientController extends Controller
         ], [
             'name.required' => 'Nama bahan wajib diisi.',
             'category.required' => 'Kategori wajib dipilih.',
+            'custom_category.required_if' => 'Nama kategori baru wajib diisi.',
             'unit.required' => 'Satuan wajib dipilih.',
+            'custom_unit.required_if' => 'Nama satuan baru wajib diisi.',
             'stock.required' => 'Stok awal wajib diisi.',
             'stock.numeric' => 'Stok awal harus berupa angka.',
             'stock.min' => 'Stok awal tidak boleh kurang dari 0.',
@@ -60,10 +77,19 @@ class IngredientController extends Controller
             'minimum_stock.min' => 'Stok minimum tidak boleh kurang dari 0.',
         ]);
 
+        // Pakai kategori/satuan baru jika pengguna memilih opsi tambah baru
+        $category = $validated['category'] === '__custom__'
+            ? trim($validated['custom_category'])
+            : $validated['category'];
+
+        $unit = $validated['unit'] === '__custom__'
+            ? trim($validated['custom_unit'])
+            : $validated['unit'];
+
         $ingredient = Ingredient::create([
             'name' => $validated['name'],
-            'category' => $validated['category'],
-            'unit' => $validated['unit'],
+            'category' => $category,
+            'unit' => $unit,
             'stock' => $validated['stock'],
             'minimum_stock' => $validated['minimum_stock'],
         ]);
@@ -80,7 +106,9 @@ class IngredientController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:100'],
+            'custom_category' => ['required_if:category,__custom__', 'nullable', 'string', 'max:100'],
             'unit' => ['required', 'string', 'max:50'],
+            'custom_unit' => ['required_if:unit,__custom__', 'nullable', 'string', 'max:50'],
             'stock' => ['required', 'numeric', 'min:0'],
             'minimum_stock' => ['required', 'numeric', 'min:0'],
             'supplier_ids' => ['nullable', 'array'],
@@ -88,7 +116,9 @@ class IngredientController extends Controller
         ], [
             'name.required' => 'Nama bahan wajib diisi.',
             'category.required' => 'Kategori wajib dipilih.',
+            'custom_category.required_if' => 'Nama kategori baru wajib diisi.',
             'unit.required' => 'Satuan wajib dipilih.',
+            'custom_unit.required_if' => 'Nama satuan baru wajib diisi.',
             'stock.required' => 'Stok wajib diisi.',
             'stock.numeric' => 'Stok harus berupa angka.',
             'stock.min' => 'Stok tidak boleh kurang dari 0.',
@@ -97,10 +127,18 @@ class IngredientController extends Controller
             'minimum_stock.min' => 'Stok minimum tidak boleh kurang dari 0.',
         ]);
 
+        $category = $validated['category'] === '__custom__'
+            ? trim($validated['custom_category'])
+            : $validated['category'];
+
+        $unit = $validated['unit'] === '__custom__'
+            ? trim($validated['custom_unit'])
+            : $validated['unit'];
+
         $ingredient->update([
             'name' => $validated['name'],
-            'category' => $validated['category'],
-            'unit' => $validated['unit'],
+            'category' => $category,
+            'unit' => $unit,
             'stock' => $validated['stock'],
             'minimum_stock' => $validated['minimum_stock'],
         ]);

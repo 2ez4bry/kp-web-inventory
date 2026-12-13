@@ -18,7 +18,7 @@ class StockInController extends Controller
             ->orderByDesc('id')
             ->get();
 
-        $ingredients = Ingredient::orderBy('name')->get();
+        $ingredients = Ingredient::with('suppliers')->orderBy('name')->get();
         $suppliers = Supplier::orderBy('name')->get();
 
         $stockInsThisMonth = StockIn::whereMonth('date', date('m'))

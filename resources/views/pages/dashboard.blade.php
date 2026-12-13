@@ -5,7 +5,6 @@
     <div>
         <h1 class="page-title">Dashboard</h1>
         <div class="page-date-row">
-            <i class="bi bi-calendar"></i>
             <span>{{ $tanggalHariIni }}</span>
         </div>
     </div>
@@ -72,7 +71,7 @@
                         @php
                             $status = $item->stockStatus();
                         @endphp
-                        <tr>
+                        <tr data-search="{{ strtolower($item->name) }}">
                             <td class="td-bold">{{ $item->name }}</td>
                             <td>
                                 @if ($status === 'habis')
@@ -93,7 +92,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr>
+                        <tr data-search="{{ strtolower($item->name) }}">
                             <td colspan="4" style="text-align: center; color: #8C827A; padding: 20px;">
                                 Belum ada data bahan baku.
                             </td>

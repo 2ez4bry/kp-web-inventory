@@ -5,7 +5,6 @@
     <div>
         <h1 class="page-title">Supplier</h1>
         <div class="page-date-row">
-            <i class="bi bi-calendar"></i>
             <span>{{ $tanggalHariIni }}</span>
         </div>
     </div>
@@ -65,7 +64,7 @@
                         $ingredientNames = $supplier->ingredients->pluck('name')->implode(', ');
                         $lastStockIn = $supplier->stockIns->sortByDesc('date')->first();
                     @endphp
-                    <tr>
+                    <tr data-search="{{ strtolower($supplier->name . ' ' . $ingredientNames . ' ' . $supplier->phone . ' ' . ($supplier->contact_person ?? '')) }}">
                         <td>
                             <div class="td-bold">{{ $supplier->name }}</div>
                             @if ($supplier->contact_person)
@@ -91,7 +90,7 @@
                                 <button
                                     type="button"
                                     class="btn btn-pill-brown"
-                                    onclick="openEditSupplierModal({{ $supplier->id }}, @json($supplier->name), @json($supplier->contact_person ?? ''), @json($supplier->phone), @json($supplier->address ?? ''))"
+                                    onclick="openEditSupplierModal({{ $supplier->id }}, {{ Js::from($supplier->name) }}, {{ Js::from($supplier->contact_person ?? '') }}, {{ Js::from($supplier->phone) }}, {{ Js::from($supplier->address ?? '') }})"
                                 >
                                     Ubah
                                 </button>
@@ -104,7 +103,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr>
+                    <tr data-search="{{ strtolower($supplier->name . ' ' . $ingredientNames . ' ' . $supplier->phone . ' ' . ($supplier->contact_person ?? '')) }}">
                         <td colspan="5" style="text-align: center; color: #8C827A; padding: 24px;">
                             Belum ada data supplier.
                         </td>
