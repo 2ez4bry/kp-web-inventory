@@ -143,6 +143,28 @@ document.addEventListener('DOMContentLoaded', () => {
         input.addEventListener('change', () => applyTableFilters(targetTableId));
     });
 
+    // Menyesuaikan lebar dropdown filter agar pas dengan teks yang dipilih
+    function adjustSelectWidth(select) {
+        if (window.innerWidth <= 768) {
+            select.style.width = '';
+            return;
+        }
+        const selectedOption = select.options[select.selectedIndex];
+        if (!selectedOption) return;
+
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.font = window.getComputedStyle(select).font;
+        const textWidth = ctx.measureText(selectedOption.text).width;
+        select.style.width = Math.ceil(textWidth + 48) + 'px';
+    }
+
+    document.querySelectorAll('.auto-width-select').forEach(select => {
+        adjustSelectWidth(select);
+        select.addEventListener('change', () => adjustSelectWidth(select));
+        window.addEventListener('resize', () => adjustSelectWidth(select));
+    });
+
     const inputJumlahMasuk = document.getElementById('inputJumlahMasuk');
     const selectBahanMasuk = document.getElementById('selectBahanMasuk');
     const stockPreviewMasuk = document.getElementById('stockPreviewMasuk');
@@ -246,7 +268,15 @@ document.addEventListener('DOMContentLoaded', () => {
     function updatePemakaianPreview() {
         if (!selectBahanKeluar || !inputJumlahKeluar || !stockPreviewKeluar) return;
         const selectedOpt = selectBahanKeluar.options[selectBahanKeluar.selectedIndex];
-        if (!selectedOpt) return;
+        if (!selectedOpt || !selectBahanKeluar.value) {
+            stockPreviewKeluar.innerHTML = `
+                <span class="stock-preview-label">Stok setelah disimpan</span>
+                <span class="stock-preview-calc">-</span>
+            `;
+            const unitInput = document.getElementById('inputSatuanKeluar');
+            if (unitInput) unitInput.value = '';
+            return;
+        }
 
         const currentStock = parseFloat(selectedOpt.getAttribute('data-stock') || '0');
         const unit = selectedOpt.getAttribute('data-unit') || 'kg';

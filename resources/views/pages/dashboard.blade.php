@@ -24,14 +24,14 @@
 
 <div class="metrics-grid">
     <div class="metric-card">
-        <div class="metric-label">Total bahan tercatat</div>
+        <div class="metric-label">Total bahan baku</div>
         <div class="metric-value-wrap">
             <span class="metric-number">{{ $totalIngredients }}</span>
             <span class="metric-unit">bahan</span>
         </div>
     </div>
     <div class="metric-card">
-        <div class="metric-label">Total supplier tercatat</div>
+        <div class="metric-label">Total supplier</div>
         <div class="metric-value-wrap">
             <span class="metric-number">{{ $totalSuppliers }}</span>
             <span class="metric-unit">vendor</span>
@@ -92,7 +92,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr data-search="{{ strtolower($item->name) }}">
+                        <tr>
                             <td colspan="4" style="text-align: center; color: #8C827A; padding: 20px;">
                                 Belum ada data bahan baku.
                             </td>
@@ -113,7 +113,7 @@
             <span class="card-badge-muted">Hari ini</span>
         </div>
 
-        <div class="history-list">
+        <div class="history-list" style="flex: 1; justify-content: {{ count($todayHistories) === 0 ? 'center' : 'flex-start' }};">
             @forelse ($todayHistories as $history)
                 <div class="history-item">
                     <div class="history-left">
@@ -140,7 +140,7 @@
             @endforelse
         </div>
 
-        <div style="margin-top: 24px; text-align: center;">
+        <div style="margin-top: auto; padding-top: 24px; text-align: center;">
             <a href="{{ route('stock-ins.index') }}" class="card-link">
                 <span>Lihat semua histori</span>
                 <i class="bi bi-arrow-right"></i>

@@ -80,16 +80,16 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Jumlah Keluar</label>
-                    <input type="number" step="any" min="0.01" name="quantity" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Keperluan / Alasan</label>
+                    <label class="form-label">Keperluan</label>
                     <select name="purpose" class="form-select" style="width: 100%;" required>
                         <option value="Pemakaian operasional">Pemakaian operasional</option>
                         <option value="Kadaluwarsa">Kadaluwarsa</option>
                         <option value="Lainnya">Lainnya</option>
                     </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Jumlah Keluar</label>
+                    <input type="number" step="any" min="0.01" name="quantity" class="form-control" required>
                 </div>
                 <div class="form-group">
                     <label class="form-label">Catatan (opsional)</label>

@@ -27,7 +27,7 @@
         </div>
     </div>
     <div class="metric-card">
-        <div class="metric-label">Pembelian barang bulan ini</div>
+        <div class="metric-label">Transaksi bulan ini</div>
         <div class="metric-value-wrap">
             <span class="metric-number">{{ $stockInsThisMonth }}</span>
             <span class="metric-unit">transaksi</span>
@@ -103,7 +103,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr data-search="{{ strtolower($supplier->name . ' ' . $ingredientNames . ' ' . $supplier->phone . ' ' . ($supplier->contact_person ?? '')) }}">
+                    <tr>
                         <td colspan="5" style="text-align: center; color: #8C827A; padding: 24px;">
                             Belum ada data supplier.
                         </td>

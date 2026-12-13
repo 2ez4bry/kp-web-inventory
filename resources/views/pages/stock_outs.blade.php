@@ -36,11 +36,11 @@
         <div class="filter-bar">
             <div class="search-input-wrap">
                 <i class="bi bi-search"></i>
-                <input type="text" class="form-control table-search-input" data-target-table="tableRiwayatKeluar" data-counter-id="tableKeluarCount" placeholder="Cari bahan...">
+                <input type="text" class="form-control table-search-input" data-target-table="tableRiwayatKeluar" data-counter-id="tableKeluarCount" placeholder="Cari bahan atau keperluan...">
             </div>
 
-            <select class="form-select category-filter-select" data-target-table="tableRiwayatKeluar">
-                <option value="">Semua alasan</option>
+            <select class="form-select category-filter-select auto-width-select" data-target-table="tableRiwayatKeluar">
+                <option value="">Semua keperluan</option>
                 <option value="Pemakaian operasional">Pemakaian operasional</option>
                 <option value="Kadaluwarsa">Kadaluwarsa</option>
                 <option value="Lainnya">Lainnya</option>
@@ -65,7 +65,7 @@
                         <th style="width: 20%;">Tanggal</th>
                         <th style="width: 24%;">Bahan</th>
                         <th style="width: 14%;">Jumlah</th>
-                        <th style="width: 24%;">Keperluan / Alasan</th>
+                        <th style="width: 24%;">Keperluan</th>
                         <th class="no-export text-center" style="width: 18%;">Aksi</th>
                     </tr>
                 </thead>
@@ -89,7 +89,7 @@
                                     <button
                                         type="button"
                                         class="btn btn-pill-brown"
-                                        onclick="openDetailModal({{ Js::from($ingredientName) }}, {{ Js::from($formattedDate) }}, {{ Js::from($row->purpose) }}, {{ Js::from($qtyText) }}, {{ Js::from($row->notes ?? '-') }}, 'Keperluan / Alasan')"
+                                        onclick="openDetailModal({{ Js::from($ingredientName) }}, {{ Js::from($formattedDate) }}, {{ Js::from($row->purpose) }}, {{ Js::from($qtyText) }}, {{ Js::from($row->notes ?? '-') }}, 'Keperluan')"
                                     >
                                         Detail
                                     </button>
@@ -132,6 +132,7 @@
             <div class="form-group">
                 <label class="form-label">Bahan</label>
                 <select name="ingredient_id" class="form-select" id="selectBahanKeluar" style="width: 100%;" required>
+                    <option value="">-- Pilih Bahan --</option>
                     @foreach ($ingredients as $ingredient)
                         <option
                             value="{{ $ingredient->id }}"
@@ -142,6 +143,15 @@
                             {{ $ingredient->name }} (Sisa: {{ (float) $ingredient->stock }} {{ $ingredient->unit }})
                         </option>
                     @endforeach
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Keperluan</label>
+                <select name="purpose" class="form-select" style="width: 100%;" required>
+                    <option value="Pemakaian operasional" {{ old('purpose') === 'Pemakaian operasional' ? 'selected' : '' }}>Pemakaian operasional</option>
+                    <option value="Kadaluwarsa" {{ old('purpose') === 'Kadaluwarsa' ? 'selected' : '' }}>Kadaluwarsa</option>
+                    <option value="Lainnya" {{ old('purpose') === 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
                 </select>
             </div>
 
@@ -162,15 +172,6 @@
             </div>
 
             <div class="form-group" style="margin-top: 16px;">
-                <label class="form-label">Keperluan / Alasan</label>
-                <select name="purpose" class="form-select" style="width: 100%;" required>
-                    <option value="Pemakaian operasional" {{ old('purpose') === 'Pemakaian operasional' ? 'selected' : '' }}>Pemakaian operasional</option>
-                    <option value="Kadaluwarsa" {{ old('purpose') === 'Kadaluwarsa' ? 'selected' : '' }}>Kadaluwarsa</option>
-                    <option value="Lainnya" {{ old('purpose') === 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
-                </select>
-            </div>
-
-            <div class="form-group">
                 <label class="form-label">Catatan (opsional)</label>
                 <textarea name="notes" class="form-textarea">{{ old('notes') }}</textarea>
             </div>

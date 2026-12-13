@@ -18,18 +18,25 @@
     </div>
 </div>
 
-<div class="metrics-grid metrics-grid-3">
+<div class="metrics-grid metrics-grid-4">
     <div class="metric-card">
-        <div class="metric-label">Total bahan</div>
+        <div class="metric-label">Total bahan baku</div>
         <div class="metric-value-wrap">
             <span class="metric-number">{{ $totalIngredients }}</span>
             <span class="metric-unit">bahan</span>
         </div>
     </div>
     <div class="metric-card">
-        <div class="metric-label">Stok yang masih ada</div>
+        <div class="metric-label">Stok tersedia</div>
         <div class="metric-value-wrap">
-            <span class="metric-number">{{ $availableCount }}</span>
+            <span class="metric-number text-success">{{ $availableCount }}</span>
+            <span class="metric-unit">bahan</span>
+        </div>
+    </div>
+    <div class="metric-card">
+        <div class="metric-label">Stok menipis</div>
+        <div class="metric-value-wrap">
+            <span class="metric-number" style="color: #B7791F;">{{ $lowStockCount }}</span>
             <span class="metric-unit">bahan</span>
         </div>
     </div>

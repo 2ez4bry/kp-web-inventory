@@ -64,8 +64,8 @@
                     <tr>
                         <th style="width: 20%;">Tanggal</th>
                         <th style="width: 24%;">Bahan</th>
-                        <th style="width: 24%;">Supplier</th>
                         <th style="width: 14%;">Jumlah</th>
+                        <th style="width: 24%;">Supplier</th>
                         <th class="no-export text-center" style="width: 18%;">Aksi</th>
                     </tr>
                 </thead>
@@ -83,8 +83,8 @@
                                 <div class="td-bold" style="font-size: 13px;">{{ $formattedDate }}</div>
                             </td>
                             <td class="td-bold">{{ $ingredientName }}</td>
-                            <td>{{ $supplierName }}</td>
                             <td class="text-success td-bold">{{ $qtyText }}</td>
+                            <td>{{ $supplierName }}</td>
                             <td class="no-export">
                                 <div class="table-action-row" style="justify-content: center;">
                                     <button
@@ -103,7 +103,7 @@
                             </td>
                         </tr>
                     @empty
-                        <tr data-category="{{ $supplierName }}" data-date="{{ $row->date }}" data-search="{{ strtolower($ingredientName . ' ' . $supplierName) }}">
+                        <tr>
                             <td colspan="5" style="text-align: center; color: #8C827A; padding: 24px;">
                                 Belum ada transaksi barang masuk.
                             </td>

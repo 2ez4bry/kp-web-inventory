@@ -15,8 +15,20 @@ class IngredientController extends Controller
         $suppliers = Supplier::orderBy('name')->get();
 
         $totalIngredients = $ingredients->count();
-        $availableCount = $ingredients->where('stock', '>', 0)->count();
-        $emptyCount = $ingredients->where('stock', '<=', 0)->count();
+        $availableCount = 0;
+        $lowStockCount = 0;
+        $emptyCount = 0;
+
+        foreach ($ingredients as $item) {
+            $status = $item->stockStatus();
+            if ($status === 'habis') {
+                $emptyCount++;
+            } elseif ($status === 'menipis') {
+                $lowStockCount++;
+            } else {
+                $availableCount++;
+            }
+        }
 
         // Gabungkan kategori dan satuan bawaan dengan yang sudah pernah disimpan di database
         $defaultCategories = ['Kopi', 'Dairy', 'Sirup', 'Bubuk', 'Pemanis', 'Teh', 'Topping'];
@@ -45,6 +57,7 @@ class IngredientController extends Controller
             'units' => $units,
             'totalIngredients' => $totalIngredients,
             'availableCount' => $availableCount,
+            'lowStockCount' => $lowStockCount,
             'emptyCount' => $emptyCount,
             'tanggalHariIni' => $tanggalHariIni,
         ]);
