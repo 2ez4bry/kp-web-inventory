@@ -2,8 +2,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const mobileToggle = document.getElementById('mobileToggle');
     const appSidebar = document.getElementById('appSidebar');
     if (mobileToggle && appSidebar) {
-        mobileToggle.addEventListener('click', () => {
+        mobileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
             appSidebar.classList.toggle('show');
+        });
+
+        // Tutup sidebar saat pengguna mengetuk area di luar sidebar
+        document.addEventListener('click', (e) => {
+            if (appSidebar.classList.contains('show') && !appSidebar.contains(e.target) && !mobileToggle.contains(e.target)) {
+                appSidebar.classList.remove('show');
+            }
         });
     }
 
@@ -190,13 +198,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const chartCanvas = document.getElementById('reportMovementChart');
     if (chartCanvas) {
         renderMovementChart(chartCanvas);
+
+        // Gambar ulang grafik saat ukuran layar berubah (misalnya rotasi HP atau resize browser)
+        window.addEventListener('resize', () => {
+            renderMovementChart(chartCanvas);
+        });
     }
 });
 
 function renderMovementChart(canvas) {
     const ctx = canvas.getContext('2d');
+    canvas.style.width = '100%';
+    canvas.style.display = 'block';
     const width = canvas.width = canvas.parentElement.clientWidth;
     const height = canvas.height = 240;
+    ctx.clearRect(0, 0, width, height);
 
     const data = Array.isArray(window.dashboardChartData) ? window.dashboardChartData : [];
     if (data.length === 0) return;

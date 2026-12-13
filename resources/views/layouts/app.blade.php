@@ -64,7 +64,7 @@
 {{-- Kumpulan modal yang dipakai di aplikasi --}}
 @include('partials.modals')
 
-<script src="{{ asset('assets/js/app.js') }}"></script>
+<script src="{{ asset('assets/js/app.js') }}?v={{ filemtime(public_path('assets/js/app.js')) }}"></script>
 
 <script>
 // Menampilkan detail transaksi barang masuk atau keluar di dalam modal
