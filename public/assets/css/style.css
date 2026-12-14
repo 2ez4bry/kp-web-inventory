@@ -145,6 +145,19 @@ html.modal-open, body.modal-open { overflow: hidden !important; height: 100% !im
 .login-alert { background: #FDF0ED; color: #C2410C; border-color: #F5C6BA; }
 .alert-success { background: #EDF7EE; color: #2D7A46; border-color: #B7E4C0; }
 
+.report-filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: end; }
+.report-filter-field { min-width: 0; }
+.print-header { display: none; margin-bottom: 18px; border-bottom: 2px solid #1C1815; padding-bottom: 10px; }
+
+@media print {
+    body { background: #FFFFFF; }
+    .app-sidebar, .app-topbar, .no-print { display: none !important; }
+    .app-main, .page-content { padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: 100% !important; }
+    .print-header { display: block !important; }
+    .content-card, .metric-card { border-color: #D9D2CB !important; box-shadow: none !important; break-inside: avoid; }
+    .table-custom { min-width: 100% !important; }
+}
+
 .mobile-toggle { display: none; background: transparent; border: none; cursor: pointer; color: #1C1815; padding: 8px; }
 @media only screen and (max-width: 768px) {
     html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
@@ -172,6 +185,7 @@ html.modal-open, body.modal-open { overflow: hidden !important; height: 100% !im
     .table-responsive { -webkit-overflow-scrolling: touch; width: 100%; }
     .table-custom { min-width: 520px; }
     .btn-pill-brown { padding: 7px 12px; min-height: 34px; }
+    .report-filter-grid { grid-template-columns: 1fr; gap: 12px; }
 }
 @media only screen and (max-width: 480px) {
     .modal-overlay { padding: 12px; }

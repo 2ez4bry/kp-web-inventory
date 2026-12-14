@@ -3,7 +3,9 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\IngredientController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\StockAdjustmentController;
 use App\Http\Controllers\StockInController;
 use App\Http\Controllers\StockOutController;
 use App\Http\Controllers\SupplierController;
@@ -45,6 +47,15 @@ Route::middleware('auth')->group(function () {
     Route::get('/stock-outs', [StockOutController::class, 'index'])->name('stock-outs.index');
     Route::post('/stock-outs', [StockOutController::class, 'store'])->name('stock-outs.store');
     Route::delete('/stock-outs/{stockOut}', [StockOutController::class, 'destroy'])->name('stock-outs.destroy');
+
+    // Modul Stok Opname
+    Route::get('/stock-adjustments', [StockAdjustmentController::class, 'index'])->name('stock-adjustments.index');
+    Route::post('/stock-adjustments', [StockAdjustmentController::class, 'store'])->name('stock-adjustments.store');
+    Route::delete('/stock-adjustments/{stockOpname}', [StockAdjustmentController::class, 'destroy'])->name('stock-adjustments.destroy');
+
+    // Modul Laporan
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/export-csv', [ReportController::class, 'exportCsv'])->name('reports.export-csv');
 
     Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
     Route::post('/settings/password', [SettingController::class, 'updatePassword'])->name('settings.password');

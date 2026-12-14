@@ -167,8 +167,9 @@ class IngredientController extends Controller
     {
         $hasStockIn = $ingredient->stockIns()->exists();
         $hasStockOut = $ingredient->stockOuts()->exists();
+        $hasAdjustment = $ingredient->stockAdjustments()->exists();
 
-        if ($hasStockIn || $hasStockOut) {
+        if ($hasStockIn || $hasStockOut || $hasAdjustment) {
             return redirect()->route('ingredients.index')
                 ->with('error', 'Bahan baku tidak dapat dihapus karena sudah memiliki riwayat transaksi.');
         }

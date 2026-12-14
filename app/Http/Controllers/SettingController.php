@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Ingredient;
+use App\Models\StockAdjustment;
 use App\Models\StockIn;
+use App\Models\StockOpname;
 use App\Models\StockOut;
 use App\Models\Supplier;
 use Illuminate\Http\Request;
@@ -66,6 +68,8 @@ class SettingController extends Controller
         DB::transaction(function () {
             StockIn::query()->delete();
             StockOut::query()->delete();
+            StockAdjustment::query()->delete();
+            StockOpname::query()->delete();
             DB::table('ingredient_supplier')->delete();
             Ingredient::query()->delete();
             Supplier::query()->delete();

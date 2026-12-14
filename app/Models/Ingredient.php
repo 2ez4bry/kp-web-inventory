@@ -33,6 +33,12 @@ class Ingredient extends Model
         return $this->hasMany(StockOut::class);
     }
 
+    // Relasi satu-ke-banyak ke riwayat stok opname
+    public function stockAdjustments()
+    {
+        return $this->hasMany(StockAdjustment::class);
+    }
+
     // Menentukan status stok berdasarkan stok saat ini dan stok minimum
     public function stockStatus()
     {

@@ -31,10 +31,22 @@
                 <span>Barang Keluar</span>
             </a>
         </li>
+        <li class="nav-item {{ request()->is('stock-adjustments*') ? 'active' : '' }}">
+            <a href="{{ url('/stock-adjustments') }}">
+                <i class="bi bi-clipboard-check"></i>
+                <span>Stok Opname</span>
+            </a>
+        </li>
         <li class="nav-item {{ request()->is('suppliers*') ? 'active' : '' }}">
             <a href="{{ url('/suppliers') }}">
                 <i class="bi bi-truck"></i>
                 <span>Supplier</span>
+            </a>
+        </li>
+        <li class="nav-item {{ request()->is('reports*') ? 'active' : '' }}">
+            <a href="{{ url('/reports') }}">
+                <i class="bi bi-bar-chart"></i>
+                <span>Laporan</span>
             </a>
         </li>
         <li class="nav-item {{ request()->is('settings*') ? 'active' : '' }}">
