@@ -140,3 +140,24 @@
         </div>
     </div>
 </div>
+
+{{-- Modal Konfirmasi Hapus Data --}}
+<div class="modal-overlay" id="modalConfirmDelete">
+    <div class="modal-container" style="max-width: 420px;">
+        <div class="modal-header">
+            <h3 class="modal-title" style="color: #B91C1C;">Konfirmasi Hapus</h3>
+            <button type="button" class="modal-close" onclick="closeModal('modalConfirmDelete')">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <p id="deleteConfirmMessage" style="font-size: 14px; color: #3D3530; margin: 0; line-height: 1.5;">
+                Yakin ingin menghapus data ini?
+            </p>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-outline" onclick="closeModal('modalConfirmDelete')">Batal</button>
+            <button type="button" class="btn" style="background: #DC2626; color: #FFFFFF;" onclick="submitPendingDelete()">Ya, Hapus</button>
+        </div>
+    </div>
+</div>

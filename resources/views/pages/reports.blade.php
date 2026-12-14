@@ -8,7 +8,7 @@
     </h2>
     <p style="font-size: 13px; color: #4A433E;">
         Periode: <span id="printPeriodText">{{ date('d M Y', strtotime($dateFrom)) }} – {{ date('d M Y', strtotime($dateTo)) }}</span>
-        &bull; Dicetak pada: {{ date('d M Y H:i') }}
+        | Dicetak pada: {{ date('d M Y H:i') }}
     </p>
 </div>
 
@@ -22,12 +22,10 @@
     <div class="header-actions">
         <div class="btn-group-actions">
             <a id="btnExportCsv" href="{{ route('reports.export-csv', ['date_from' => $dateFrom, 'date_to' => $dateTo]) }}" class="btn btn-outline">
-                <i class="bi bi-file-earmark-spreadsheet"></i>
                 <span>Unduh CSV</span>
             </a>
             <button type="button" class="btn btn-primary" onclick="window.print()">
-                <i class="bi bi-printer"></i>
-                <span>Cetak / PDF</span>
+                <span>Cetak PDF</span>
             </button>
         </div>
     </div>

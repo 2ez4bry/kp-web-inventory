@@ -19,7 +19,7 @@
         </div>
     </div>
     <div class="metric-card">
-        <div class="metric-label">Opname terakhir</div>
+        <div class="metric-label">Sesi opname terakhir</div>
         <div class="metric-value-wrap">
             <span class="metric-number" style="font-size: 20px; line-height: 1.3;">{{ $lastOpnameDate }}</span>
         </div>
@@ -29,12 +29,7 @@
 {{-- Form Stok Opname Massal (semua bahan default sama dengan stok sistem, cukup ubah yang berbeda) --}}
 <div class="content-card" style="margin-bottom: 20px;">
     <div class="card-header-flex" style="flex-wrap: wrap; gap: 8px;">
-        <div>
-            <h2 class="card-title">Catat stok opname</h2>
-            <div class="td-muted" style="font-size: 12.5px; margin-top: 2px;">
-                Default stok fisik sama dengan stok sistem (selisih 0). Cukup ubah bahan yang stok fisiknya berbeda.
-            </div>
-        </div>
+        <h2 class="card-title">Catat stok opname</h2>
     </div>
 
     <form method="POST" action="{{ route('stock-adjustments.store') }}">
@@ -45,8 +40,8 @@
                 <input type="date" name="date" class="form-control" value="{{ old('date', date('Y-m-d')) }}" required>
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label">Catatan sesi opname (opsional)</label>
-                <input type="text" name="notes" class="form-control" value="{{ old('notes') }}" placeholder="Contoh: Cek gudang akhir pekan">
+                <label class="form-label">Catatan sesi opname</label>
+                <input type="text" name="notes" class="form-control" value="{{ old('notes') }}">
             </div>
         </div>
 
@@ -97,10 +92,13 @@
                                 <span id="opnameDiff{{ $ingredient->id }}" class="td-muted td-bold">0 {{ $ingredient->unit }}</span>
                             </td>
                             <td>
-                                <select name="items[{{ $ingredient->id }}][reason]" class="form-select" style="width: 100%;" required>
-                                    <option value="Susut / Tumpah" {{ old('items.' . $ingredient->id . '.reason') === 'Susut / Tumpah' ? 'selected' : '' }}>Susut / Tumpah</option>
+                                <input type="hidden" name="items[{{ $ingredient->id }}][reason]" value="Sesuai" class="opname-reason-hidden">
+                                <select name="items[{{ $ingredient->id }}][reason]" class="form-select opname-reason-select" style="width: 100%;" required>
+                                    <option value="Sesuai" {{ old('items.' . $ingredient->id . '.reason', 'Sesuai') === 'Sesuai' ? 'selected' : '' }}>Sesuai</option>
+                                    <option value="Lupa Catat Barang Masuk" {{ old('items.' . $ingredient->id . '.reason') === 'Lupa Catat Barang Masuk' ? 'selected' : '' }}>Lupa Catat Barang Masuk</option>
                                     <option value="Salah Catat" {{ old('items.' . $ingredient->id . '.reason') === 'Salah Catat' ? 'selected' : '' }}>Salah Catat</option>
-                                    <option value="Rusak" {{ old('items.' . $ingredient->id . '.reason') === 'Rusak' ? 'selected' : '' }}>Rusak</option>
+                                    <option value="Pengembalian Bahan" {{ old('items.' . $ingredient->id . '.reason') === 'Pengembalian Bahan' ? 'selected' : '' }}>Pengembalian Bahan</option>
+                                    <option value="Rusak / Kadaluwarsa" {{ old('items.' . $ingredient->id . '.reason') === 'Rusak / Kadaluwarsa' ? 'selected' : '' }}>Rusak / Kadaluwarsa</option>
                                     <option value="Lainnya" {{ old('items.' . $ingredient->id . '.reason') === 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
                                 </select>
                             </td>
@@ -120,7 +118,6 @@
             <span id="tableInputOpnameCount">Menampilkan {{ $ingredients->count() }} hasil</span>
             @if ($ingredients->count() > 0)
                 <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-check2-circle"></i>
                     <span>Simpan stok opname</span>
                 </button>
             @endif
@@ -180,14 +177,13 @@
                     @endphp
                     <tr data-date="{{ $session->date }}" data-search="{{ strtolower('sesi ' . $sessionNumber . ' ' . $formattedDate . ' ' . ($session->notes ?? '')) }}">
                         <td>
-                            <div class="td-bold">Sesi #{{ $sessionNumber }} &bull; {{ $formattedDate }}</div>
+                            <div class="td-bold">Sesi #{{ $sessionNumber }} - {{ $formattedDate }}</div>
                             <div class="td-muted" style="font-size: 12px;">Pukul {{ $sessionTime }}</div>
                         </td>
                         <td>
                             <div class="td-bold">{{ $session->total_items }} bahan dicek</div>
                             <div style="font-size: 12px; margin-top: 2px;">
-                                <span class="text-success">{{ $session->matched_count }} sesuai</span>
-                                &bull;
+                                <span class="text-success">{{ $session->matched_count }} sesuai</span>,
                                 <span class="{{ $session->adjusted_count > 0 ? 'text-danger' : 'td-muted' }}">{{ $session->adjusted_count }} selisih</span>
                             </div>
                         </td>
@@ -201,10 +197,10 @@
                                 >
                                     Detail
                                 </button>
-                                <form method="POST" action="{{ route('stock-adjustments.destroy', $session->id) }}" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus sesi stok opname ini? Stok yang disesuaikan akan dikembalikan.');">
+                                <form method="POST" action="{{ route('stock-adjustments.destroy', $session->id) }}" style="margin: 0;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-pill-brown" style="color: #B91C1C;">Hapus</button>
+                                    <button type="button" class="btn btn-pill-brown" style="color: #B91C1C;" onclick="openDeleteModal(this, 'Yakin ingin menghapus sesi stok opname ini? Stok yang disesuaikan akan dikembalikan.')">Hapus</button>
                                 </form>
                             </div>
                         </td>
@@ -277,6 +273,33 @@ document.addEventListener('DOMContentLoaded', function() {
                 diffEl.classList.add('td-muted');
                 diffEl.innerText = '0 ' + unit;
             }
+
+            // Kunci pilihan alasan ke "Sesuai" jika selisih 0, dan buka jika ada selisih
+            const row = input.closest('tr');
+            const reasonSelect = row ? row.querySelector('.opname-reason-select') : null;
+            const reasonHidden = row ? row.querySelector('.opname-reason-hidden') : null;
+            if (reasonSelect && reasonHidden) {
+                const noDiffOption = reasonSelect.querySelector('option[value="Sesuai"]');
+                if (diff === 0) {
+                    if (noDiffOption) noDiffOption.disabled = false;
+                    reasonSelect.value = 'Sesuai';
+                    reasonSelect.disabled = true;
+                    reasonSelect.style.backgroundColor = '#F3EFEA';
+                    reasonSelect.style.color = '#8C827A';
+                    reasonSelect.style.cursor = 'not-allowed';
+                    reasonHidden.disabled = false;
+                } else {
+                    reasonSelect.disabled = false;
+                    reasonSelect.style.backgroundColor = '';
+                    reasonSelect.style.color = '';
+                    reasonSelect.style.cursor = '';
+                    reasonHidden.disabled = true;
+                    if (noDiffOption) noDiffOption.disabled = true;
+                    if (reasonSelect.value === 'Sesuai') {
+                        reasonSelect.value = 'Salah Catat';
+                    }
+                }
+            }
         }
 
         input.addEventListener('input', updateRowDiff);
@@ -301,8 +324,8 @@ function openOpnameDetailModal(title, notes, items) {
     items.forEach(function(item) {
         const isMatched = item.difference === 0;
         const badgeStyle = isMatched
-            ? 'background: #EDF7EE; color: #2D7A46; border: 1px solid #B7E4C0;'
-            : 'background: #FDF0ED; color: #C2410C; border: 1px solid #F5C6BA;';
+            ? 'color: #2D7A46;'
+            : 'color: #C2410C;';
         const statusText = isMatched
             ? 'Sesuai'
             : (item.difference > 0 ? '+' : '') + item.difference + ' ' + item.unit + ' (' + item.reason + ')';
@@ -314,7 +337,7 @@ function openOpnameDetailModal(title, notes, items) {
                 '<div class="td-bold" style="font-size: 13.5px;">' + item.name + '</div>' +
                 '<div class="td-muted" style="font-size: 12px;">Sistem: ' + item.system_stock + ' ' + item.unit + ' &rarr; Fisik: ' + item.actual_stock + ' ' + item.unit + '</div>' +
             '</div>' +
-            '<span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; white-space: nowrap; ' + badgeStyle + '">' +
+            '<span style="font-size: 12.5px; font-weight: 600; white-space: nowrap; ' + badgeStyle + '">' +
                 statusText +
             '</span>';
 

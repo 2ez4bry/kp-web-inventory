@@ -55,12 +55,6 @@
                 <span>Pengaturan</span>
             </a>
         </li>
-        <li class="nav-item {{ request()->is('credits*') ? 'active' : '' }}">
-            <a href="{{ url('/credits') }}">
-                <i class="bi bi-person"></i>
-                <span>About Developer</span>
-            </a>
-        </li>
     </ul>
 
     {{-- Logout wajib memakai POST + CSRF agar aman --}}

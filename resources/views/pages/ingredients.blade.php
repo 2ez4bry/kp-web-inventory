@@ -105,7 +105,6 @@
                             @else
                                 <span class="td-bold">{{ (float) $item->stock }}</span>
                             @endif
-                            <div class="td-muted">Min: {{ (float) $item->minimum_stock }}</div>
                         </td>
                         <td class="td-muted">{{ $item->unit }}</td>
                         <td>
@@ -127,10 +126,10 @@
                                 >
                                     Ubah
                                 </button>
-                                <form method="POST" action="{{ route('ingredients.destroy', $item->id) }}" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus bahan ini?');">
+                                <form method="POST" action="{{ route('ingredients.destroy', $item->id) }}" style="margin: 0;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-pill-brown" style="color: #B91C1C;">Hapus</button>
+                                    <button type="button" class="btn btn-pill-brown" style="color: #B91C1C;" onclick="openDeleteModal(this, 'Yakin ingin menghapus bahan ini?')">Hapus</button>
                                 </form>
                             </div>
                         </td>

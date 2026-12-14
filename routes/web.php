@@ -24,7 +24,6 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/credits', [DashboardController::class, 'credits'])->name('credits');
 
     // Modul Bahan Baku
     Route::get('/ingredients', [IngredientController::class, 'index'])->name('ingredients.index');

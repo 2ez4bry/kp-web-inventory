@@ -23,7 +23,7 @@
                 <i class="bi bi-list" style="font-size: 24px;"></i>
             </button>
 
-            <a href="{{ url('/credits') }}" class="user-profile-badge" title="Lihat Profil Pengembang">
+            <a href="{{ url('/settings') }}" class="user-profile-badge" title="Pengaturan Akun">
                 <div class="user-avatar">BG</div>
                 <span class="user-name">{{ auth()->user()->name ?? 'Pemilik Cafe' }}</span>
             </a>
@@ -76,6 +76,20 @@ function openDetailModal(nama, tanggal, pihak, jumlah, catatan, labelPihak) {
     document.getElementById('detailJumlah').innerText = jumlah;
     document.getElementById('detailCatatan').innerText = catatan || 'Tidak ada catatan tambahan.';
     openModal('modalDetailTransaksi');
+}
+
+// Menampilkan modal konfirmasi hapus sebagai pengganti confirm() bawaan browser
+let pendingDeleteForm = null;
+function openDeleteModal(triggerEl, message) {
+    pendingDeleteForm = triggerEl.tagName === 'FORM' ? triggerEl : triggerEl.closest('form');
+    document.getElementById('deleteConfirmMessage').innerText = message || 'Yakin ingin menghapus data ini?';
+    openModal('modalConfirmDelete');
+}
+
+function submitPendingDelete() {
+    if (pendingDeleteForm) {
+        pendingDeleteForm.submit();
+    }
 }
 </script>
 

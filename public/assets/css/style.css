@@ -172,6 +172,8 @@ html.modal-open, body.modal-open { overflow: hidden !important; height: 100% !im
     .btn-group-actions { display: flex; gap: 10px; width: 100%; }
     .btn-group-actions .btn { flex: 1 1 0; justify-content: center; text-align: center; min-height: 42px; padding: 8px 10px; font-size: 12.5px; }
     .layout-two-columns { grid-template-columns: 1fr; }
+    .layout-two-columns.mobile-reverse > .content-card:first-child { order: 2; }
+    .layout-two-columns.mobile-reverse > .content-card:last-child { order: 1; }
     .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .metrics-grid-3 { grid-template-columns: 1fr; }
     .metrics-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }

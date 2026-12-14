@@ -5,12 +5,11 @@
                 $isMasuk = $rankType === 'in';
                 $sign = $isMasuk ? '+' : '-';
                 $colorClass = $isMasuk ? 'text-success' : 'text-danger';
-                $boxClass = $isMasuk ? 'incoming' : 'outgoing';
                 $aksiLabel = $isMasuk ? 'masuk' : 'keluar';
             @endphp
             <div class="history-item">
                 <div class="history-left">
-                    <div class="history-icon-box {{ $boxClass }}" style="font-weight: 700; font-size: 13px;">
+                    <div class="history-icon-box" style="font-weight: 700; font-size: 13px; background: #EFE8E2; color: #845A3F;">
                         #{{ $index + 1 }}
                     </div>
                     <div>

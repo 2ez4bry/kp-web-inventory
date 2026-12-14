@@ -47,11 +47,24 @@
     </div>
 </div>
 
+{{-- Informasi kontak pengembang --}}
+<div class="content-card">
+    <h2 class="card-title" style="margin-bottom: 12px;">Kontak Pengembang</h2>
+    <p style="font-size: 13.5px; color: #6B5E54; margin-bottom: 14px;">
+        Jika membutuhkan bantuan teknis atau pengembangan fitur lebih lanjut, silakan hubungi pengembang sistem:
+    </p>
+    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #1C1815;">
+        <div><span style="color: #8C827A;">Nama:</span> <strong>Bryan Gandarasa</strong></div>
+        <div><span style="color: #8C827A;">Email:</span> <strong>bryangan18@gmail.com</strong></div>
+        <div><span style="color: #8C827A;">Telepon:</span> <strong>085810046490</strong></div>
+    </div>
+</div>
+
 {{-- Bagian paling bawah: Hapus semua data inventaris untuk keperluan testing --}}
 <div class="content-card" style="border-color: #F5C6BA;">
-    <h2 class="card-title" style="color: #B91C1C; margin-bottom: 8px;">Reset Data Testing</h2>
+    <h2 class="card-title" style="color: #B91C1C; margin-bottom: 8px;">Hapus Seluruh Stok</h2>
     <p style="font-size: 13.5px; color: #6B5E54; margin-bottom: 16px;">
-        Menghapus seluruh data bahan baku, supplier, barang masuk, dan barang keluar. Akun login pemilik tetap dipertahankan.
+        Menghapus seluruh data bahan baku, supplier, barang masuk, dan barang keluar. Akun login tetap dipertahankan.
     </p>
 
     <button
@@ -60,7 +73,6 @@
         style="background: #DC2626; color: #FFFFFF; border-color: #DC2626;"
         onclick="openModal('modalResetDatabase')"
     >
-        <i class="bi bi-trash"></i>
         <span>Hapus semua database</span>
     </button>
 </div>

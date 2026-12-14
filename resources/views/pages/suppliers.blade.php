@@ -94,10 +94,10 @@
                                 >
                                     Ubah
                                 </button>
-                                <form method="POST" action="{{ route('suppliers.destroy', $supplier->id) }}" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus supplier ini?');">
+                                <form method="POST" action="{{ route('suppliers.destroy', $supplier->id) }}" style="margin: 0;">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-pill-brown" style="color: #B91C1C;">Hapus</button>
+                                    <button type="button" class="btn btn-pill-brown" style="color: #B91C1C;" onclick="openDeleteModal(this, 'Yakin ingin menghapus supplier ini?')">Hapus</button>
                                 </form>
                             </div>
                         </td>

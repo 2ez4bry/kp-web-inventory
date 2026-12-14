@@ -27,7 +27,7 @@
     </div>
 </div>
 
-<div class="layout-two-columns">
+<div class="layout-two-columns mobile-reverse">
     <div class="content-card">
         <div class="card-header-flex">
             <h2 class="card-title">Riwayat barang masuk</h2>
@@ -94,10 +94,10 @@
                                     >
                                         Detail
                                     </button>
-                                    <form method="POST" action="{{ route('stock-ins.destroy', $row->id) }}" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus transaksi ini? Stok bahan akan dikurangi kembali.');">
+                                    <form method="POST" action="{{ route('stock-ins.destroy', $row->id) }}" style="margin: 0;">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-pill-brown" style="color: #B91C1C;">Hapus</button>
+                                        <button type="button" class="btn btn-pill-brown" style="color: #B91C1C;" onclick="openDeleteModal(this, 'Yakin ingin menghapus transaksi ini? Stok bahan akan dikurangi kembali.')">Hapus</button>
                                     </form>
                                 </div>
                             </td>

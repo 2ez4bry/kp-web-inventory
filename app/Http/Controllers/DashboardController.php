@@ -44,7 +44,7 @@ class DashboardController extends Controller
             $todayHistories[] = [
                 'type' => 'in',
                 'name' => $item->ingredient->name ?? '-',
-                'meta' => ($item->supplier->name ?? '-') . ' • ' . $item->created_at->format('H.i'),
+                'meta' => ($item->supplier->name ?? '-') . ' - ' . $item->created_at->format('H.i'),
                 'qty' => '+' . (float) $item->quantity . ' ' . ($item->ingredient->unit ?? ''),
                 'timestamp' => $item->created_at->timestamp,
             ];
@@ -54,7 +54,7 @@ class DashboardController extends Controller
             $todayHistories[] = [
                 'type' => 'out',
                 'name' => $item->ingredient->name ?? '-',
-                'meta' => $item->purpose . ' • ' . $item->created_at->format('H.i'),
+                'meta' => $item->purpose . ' - ' . $item->created_at->format('H.i'),
                 'qty' => '-' . (float) $item->quantity . ' ' . ($item->ingredient->unit ?? ''),
                 'timestamp' => $item->created_at->timestamp,
             ];
@@ -85,14 +85,6 @@ class DashboardController extends Controller
             'suppliers' => $suppliers,
             'todayHistories' => $todayHistories,
             'chartData' => $chartData,
-        ]);
-    }
-
-    // Menampilkan halaman profil pengembang
-    public function credits()
-    {
-        return view('pages.credits', [
-            'pageTitle' => 'About Developer',
         ]);
     }
 }

@@ -93,10 +93,10 @@
                                     >
                                         Detail
                                     </button>
-                                    <form method="POST" action="{{ route('stock-outs.destroy', $row->id) }}" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus transaksi ini? Stok bahan akan dikembalikan.');">
+                                    <form method="POST" action="{{ route('stock-outs.destroy', $row->id) }}" style="margin: 0;">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-pill-brown" style="color: #B91C1C;">Hapus</button>
+                                        <button type="button" class="btn btn-pill-brown" style="color: #B91C1C;" onclick="openDeleteModal(this, 'Yakin ingin menghapus transaksi ini? Stok bahan akan dikembalikan.')">Hapus</button>
                                     </form>
                                 </div>
                             </td>
